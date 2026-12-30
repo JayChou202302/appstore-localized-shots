@@ -1,0 +1,73 @@
+[
+  {
+    "file": "habit--en.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 0,
+    "maxDelta": 0,
+    "over16": 0,
+    "box": null
+  },
+  {
+    "file": "habit--ru.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 0,
+    "maxDelta": 0,
+    "over16": 0,
+    "box": null
+  },
+  {
+    "file": "schedule--en.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 0,
+    "maxDelta": 0,
+    "over16": 0,
+    "box": null
+  },
+  {
+    "file": "schedule--ru.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 0,
+    "maxDelta": 0,
+    "over16": 0,
+    "box": null
+  },
+  {
+    "file": "trackers--en.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 0,
+    "maxDelta": 0,
+    "over16": 0,
+    "box": null
+  },
+  {
+    "file": "trackers--ru.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 61131,
+    "maxDelta": 235,
+    "over16": 9428,
+    "box": [
+      321,
+      2386,
+      823,
+      2545
+    ]
+  }
+]

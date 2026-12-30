@@ -1,0 +1,287 @@
+[
+  {
+    "file": "compose--ar.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 174473,
+    "maxDelta": 255,
+    "over16": 60823,
+    "box": [
+      96,
+      381,
+      1155,
+      2525
+    ]
+  },
+  {
+    "file": "compose--de.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 200904,
+    "maxDelta": 255,
+    "over16": 80368,
+    "box": [
+      49,
+      383,
+      1109,
+      1885
+    ]
+  },
+  {
+    "file": "compose--en.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 192610,
+    "maxDelta": 255,
+    "over16": 72079,
+    "box": [
+      51,
+      382,
+      1109,
+      1876
+    ]
+  },
+  {
+    "file": "compose--es.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 193409,
+    "maxDelta": 255,
+    "over16": 72887,
+    "box": [
+      54,
+      380,
+      1109,
+      1876
+    ]
+  },
+  {
+    "file": "compose--fr.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 198559,
+    "maxDelta": 255,
+    "over16": 77626,
+    "box": [
+      54,
+      379,
+      1109,
+      1885
+    ]
+  },
+  {
+    "file": "compose--it.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 198401,
+    "maxDelta": 255,
+    "over16": 76950,
+    "box": [
+      54,
+      380,
+      1109,
+      1876
+    ]
+  },
+  {
+    "file": "compose--ja.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 187932,
+    "maxDelta": 255,
+    "over16": 79778,
+    "box": [
+      52,
+      375,
+      1109,
+      2521
+    ]
+  },
+  {
+    "file": "compose--pt-BR.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 202027,
+    "maxDelta": 255,
+    "over16": 81095,
+    "box": [
+      54,
+      380,
+      1109,
+      1888
+    ]
+  },
+  {
+    "file": "compose--ru.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 213500,
+    "maxDelta": 255,
+    "over16": 91847,
+    "box": [
+      52,
+      382,
+      1109,
+      1885
+    ]
+  },
+  {
+    "file": "compose--zh-Hans.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 179628,
+    "maxDelta": 255,
+    "over16": 72104,
+    "box": [
+      51,
+      376,
+      1109,
+      1880
+    ]
+  },
+  {
+    "file": "topics--ar.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 202017,
+    "maxDelta": 255,
+    "over16": 66908,
+    "box": [
+      96,
+      232,
+      1149,
+      2526
+    ]
+  },
+  {
+    "file": "topics--de.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 430,
+    "maxDelta": 2,
+    "over16": 0,
+    "box": null
+  },
+  {
+    "file": "topics--en.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 0,
+    "maxDelta": 0,
+    "over16": 0,
+    "box": null
+  },
+  {
+    "file": "topics--es.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 304,
+    "maxDelta": 2,
+    "over16": 0,
+    "box": null
+  },
+  {
+    "file": "topics--fr.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 593,
+    "maxDelta": 2,
+    "over16": 0,
+    "box": null
+  },
+  {
+    "file": "topics--it.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 690,
+    "maxDelta": 2,
+    "over16": 0,
+    "box": null
+  },
+  {
+    "file": "topics--ja.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 37437,
+    "maxDelta": 255,
+    "over16": 26744,
+    "box": [
+      73,
+      374,
+      1109,
+      2521
+    ]
+  },
+  {
+    "file": "topics--pt-BR.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 430,
+    "maxDelta": 2,
+    "over16": 0,
+    "box": null
+  },
+  {
+    "file": "topics--ru.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 355,
+    "maxDelta": 2,
+    "over16": 0,
+    "box": null
+  },
+  {
+    "file": "topics--zh-Hans.png",
+    "size": [
+      1206,
+      2622
+    ],
+    "changed": 28859,
+    "maxDelta": 255,
+    "over16": 19030,
+    "box": [
+      96,
+      872,
+      1109,
+      1376
+    ]
+  }
+]

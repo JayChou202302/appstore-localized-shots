@@ -1,0 +1,4 @@
+interface:
+  display_name: "App Store Localized Shots"
+  short_description: "Capture all iOS app languages in one walkthrough"
+  default_prompt: "Use $appstore-localized-shots to adapt this iOS app and capture its localized screens in one pass without editing the original project."

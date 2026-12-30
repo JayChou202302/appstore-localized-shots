@@ -1,0 +1,83 @@
+{
+  "project": "Notify.xcodeproj",
+  "scheme": "Notify",
+  "entry": "Notify/NotifyApp.swift",
+  "scenes": [
+    "topics",
+    "compose"
+  ],
+  "base": "en",
+  "delayMs": 1200,
+  "edits": [
+    {
+      "file": "Notify/ContentView.swift",
+      "find": "struct ContentView: View {",
+      "replace": "struct ContentView: View {\n    @ObservedObject private var shots = LocaleShot.shared\n    @Environment(\\.locale) private var original\n    @Environment(\\.layoutDirection) private var direction\n    @State private var selection = 0"
+    },
+    {
+      "file": "Notify/ContentView.swift",
+      "find": "        TabView {\n            TopicsView(topicsStore: topicsStore)",
+      "replace": "        TabView(selection: $selection) {\n            TopicsView(topicsStore: topicsStore, advance: {\n                topicsStore.add(\"build-218\")\n                selection = 1\n            }).tag(0)"
+    },
+    {
+      "file": "Notify/ContentView.swift",
+      "find": "            SendView(topicsStore: topicsStore)",
+      "replace": "            SendView(topicsStore: topicsStore).tag(1)"
+    },
+    {
+      "file": "Notify/ContentView.swift",
+      "find": "            PinnedView()",
+      "replace": "            PinnedView().tag(2)"
+    },
+    {
+      "file": "Notify/ContentView.swift",
+      "find": "            SettingsView()",
+      "replace": "            SettingsView().tag(3)"
+    },
+    {
+      "file": "Notify/ContentView.swift",
+      "find": "        }\n    }\n}\n\nstruct TopicsView: View {",
+      "replace": "        }\n        .environment(\\.locale, shots.native ? original : Locale(identifier: shots.language))\n        .environment(\\.layoutDirection, shots.native ? direction : (shots.language == \"ar\" ? .rightToLeft : .leftToRight))\n    }\n}\n\nstruct TopicsView: View {\n    let advance: () -> Void\n    @ObservedObject private var shots = LocaleShot.shared\n    @State private var witness = UUID()"
+    },
+    {
+      "file": "Notify/ContentView.swift",
+      "find": "TopicsView(topicsStore: topicsStore, advance: {",
+      "replace": "TopicsView(advance: {"
+    },
+    {
+      "file": "Notify/ContentView.swift",
+      "find": "            }).tag(0)",
+      "replace": "            }, topicsStore: topicsStore).tag(0)"
+    },
+    {
+      "file": "Notify/ContentView.swift",
+      "find": "topics = UserDefaults.standard.stringArray(forKey: \"ntfyTopics\") ?? []",
+      "replace": "topics = [\"staging\", \"alerts\", \"design-review\"]"
+    },
+    {
+      "file": "Notify/ContentView.swift",
+      "find": "            .navigationTitle(\"Topics\")",
+      "replace": "            .navigationTitle(shots.native ? Text(\"Topics\") : Text(verbatim: shots.text(\"Topics\")))\n            .onAppear {\n                shots.enter(\"topics\", id: { witness.uuidString + \"/\" + topicsStore.topics.joined(separator: \",\") }, next: advance)\n            }"
+    },
+    {
+      "file": "Notify/ContentView.swift",
+      "find": "struct SendView: View {",
+      "replace": "struct SendView: View {\n    @ObservedObject private var shots = LocaleShot.shared\n    @State private var witness = UUID()"
+    },
+    {
+      "file": "Notify/ContentView.swift",
+      "find": "@State private var message: String = \"\"",
+      "replace": "@State private var message: String = \"✓  iOS · 218\\n✓  macOS · 218\""
+    },
+    {
+      "file": "Notify/ContentView.swift",
+      "find": "@AppStorage(\"lastSelectedTopic\") private var selectedTopic: String = \"\"",
+      "replace": "@State private var selectedTopic: String = \"build-218\""
+    },
+    {
+      "file": "Notify/ContentView.swift",
+      "find": "            .navigationTitle(\"Enviar a ntfy\")",
+      "replace": "            .navigationTitle(shots.native ? Text(\"Enviar a ntfy\") : Text(verbatim: shots.text(\"Enviar a ntfy\")))\n            .onAppear {\n                shots.enter(\"compose\", id: { witness.uuidString + \"/\" + selectedTopic + \"/\" + String(topicsStore.topics.count) })\n            }"
+    }
+  ]
+}

@@ -1,0 +1,435 @@
+#!/usr/bin/env python3
+"""Portable iOS simulator screenshot runner. No project plugin, no nonstandard Python modules."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import plistlib
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import time
+import uuid
+
+SKILL = Path(__file__).resolve().parents[1]
+NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9_-]*')
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def load(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def save(path, obj):
+    path.write_text(json.dumps(obj, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with path.open('rb') as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b''):
+            h.update(block)
+    return h.hexdigest()
+
+
+def files(root):
+    require(root.is_dir(), f'No source directory at {root}')
+    for base, dirs, names in os.walk(root, onerror=raise_error):
+        if '.git' in dirs:
+            dirs.remove('.git')
+        for name in [d for d in dirs if (Path(base) / d).is_symlink()] + names:
+            path = Path(base) / name
+            if name != '.git':
+                yield path
+
+
+def raise_error(error):
+    raise error
+
+
+def snapshot(root):
+    result = {}
+    for path in files(root):
+        if path.is_symlink():
+            dest = os.readlink(path)
+            require(not Path(dest).is_absolute() and root in path.resolve().parents,
+                    f'External or absolute symlink: {path}')
+            value = 'link:' + dest
+        else:
+            require(path.is_file(), f'Unexpected special file: {path}')
+            value = f'{path.stat().st_mode:o}:' + digest(path)
+        result[str(path.relative_to(root))] = value
+    return result
+
+
+def inside(root, name):
+    path = (root / name).resolve()
+    require(not Path(name).is_absolute() and root in path.parents, f'Path escapes workspace: {name}')
+    return path
+
+
+def scan(root):
+    projects, locales, entries, sources = set(), set(), [], {}
+    for p in files(root):
+        rel = str(p.relative_to(root))
+        for parent in p.relative_to(root).parents:
+            if parent.suffix in ('.xcodeproj', '.xcworkspace') and parent.name != 'project.xcworkspace':
+                projects.add(str(parent))
+            if parent.suffix == '.lproj' and parent.stem != 'Base':
+                locales.add(parent.stem)
+        if p.is_symlink():
+            continue
+        if p.suffix == '.xcstrings':
+            catalog = load(p)
+            locales.add(catalog.get('sourceLanguage', 'en'))
+            for entry in catalog.get('strings', {}).values():
+                locales.update(entry.get('localizations', {}))
+        if p.suffix == '.swift':
+            text = p.read_text(encoding='utf-8', errors='replace')
+            if re.search(r'@main|@UIApplicationMain|:\s*UIWindowSceneDelegate', text):
+                entries.append(rel)
+            hits = re.findall(r'import (SwiftUI|UIKit)|\b(NSLocalizedString|LocalizedStringKey|AppleLanguages)\b|(String\(localized:|\.locale\b|\.navigationTitle\()', text)
+            if hits:
+                sources[rel] = sorted({''.join(h) for h in hits})
+    return dict(projects=sorted(projects), candidateLanguages=sorted(locales),
+                entryPoints=sorted(entries), signals=sources)
+
+
+def validate_plan(plan):
+    scenes = plan['scenes']
+    require(isinstance(scenes, list) and scenes and all(NAME.fullmatch(s) for s in scenes)
+            and len(set(scenes)) == len(scenes), 'Use distinct, filename-safe scene names')
+    require(150 <= plan.get('delayMs', 900) <= 10000, 'delayMs outside 150..10000')
+    require(plan['entry'].endswith('.swift'), 'entry must be an app Swift file')
+    if 'base' in plan:
+        require(NAME.fullmatch(plan['base']), 'Bad base language')
+
+
+def prepare(root, recipe, work):
+    root, work = root.resolve(), work.resolve()
+    plan = load(recipe)
+    validate_plan(plan)
+    require(work != root and root not in work.parents, 'Work must be outside the source tree')
+    baseline = snapshot(root)
+    work.mkdir(parents=True, exist_ok=False)
+    dest = work / 'project'
+    shutil.copytree(root, dest, symlinks=True, ignore=shutil.ignore_patterns('.git'))
+    require(snapshot(dest) == baseline, 'Copy differs from source')
+    for edit in plan['edits']:
+        p = inside(dest, edit['file'])
+        require(p.suffix == '.swift', 'Only Swift source edits supported')
+        text = p.read_bytes().decode('utf-8')
+        old = edit['find']
+        require(old and text.count(old) == 1, f'Expected one anchor in {p}: {old[:70]!r}')
+        p.write_bytes(text.replace(old, edit['replace']).encode())
+    entry = inside(dest, plan['entry'])
+    require(entry.is_file(), 'Entry point not found')
+    runtime = (SKILL / 'assets/LocaleShot.swift').read_text()
+    runtime = runtime.replace('/*__SCENES__*/', ','.join(map(json.dumps, plan['scenes'])))
+    with entry.open('a') as f:
+        f.write('\n' + runtime)
+    save(work / 'baseline.json', baseline)
+    save(work / 'plan.json', dict(source=str(root), recipe=plan, tag=uuid.uuid4().hex[:16]))
+    verify_source(work)
+    print(f'Prepared {len(baseline)} source files in {dest}')
+
+
+def verify_source(work):
+    root = Path(load(work / 'plan.json')['source'])
+    expected = load(work / 'baseline.json')
+    current = snapshot(root)
+    diff = sorted(k for k in expected.keys() | current.keys() if expected.get(k) != current.get(k))
+    report = dict(files=len(expected), changedAddedRemoved=diff,
+                  baselineSHA256=digest(work / 'baseline.json'))
+    save(work / 'source-check.json', report)
+    require(not diff, f'Original tree drifted: {diff[:5]}')
+    return report
+
+
+def build(work, derived, jobs):
+    cfg = load(work / 'plan.json')
+    base = work / 'project'
+    plan = cfg['recipe']
+    proj = inside(base, plan['project'])
+    kind = {'.xcodeproj':'-project', '.xcworkspace':'-workspace'}[proj.suffix]
+    require(proj.exists() and jobs > 0, 'Check project and jobs')
+    require(derived != Path(cfg['source']) and Path(cfg['source']) not in derived.parents,
+            'DerivedData must be outside the original')
+    require(not derived.exists(), 'Use a new DerivedData directory for each build')
+    identifier = 'org.localeshot.s' + cfg['tag']
+    cmd = ['xcodebuild',kind,str(proj),'-scheme',plan['scheme'],'-configuration','Debug',
+           '-derivedDataPath', str(derived), '-destination','generic/platform=iOS Simulator',
+           '-jobs',str(jobs),'-parallel-testing-enabled','NO','ONLY_ACTIVE_ARCH=YES',
+           'ARCHS='+os.uname().machine, 'CODE_SIGN_IDENTITY=-','CODE_SIGNING_REQUIRED=NO',
+           'COMPILATION_CACHE_ENABLE_CACHING=NO', 'PRODUCT_BUNDLE_IDENTIFIER='+identifier,'build']
+    subprocess.run(cmd, cwd=base, check=True)
+    apps = list((derived/'Build/Products/Debug-iphonesimulator').glob('*.app'))
+    require(len(apps) == 1, f'Choose a single application scheme: {apps}')
+    record_app(work, apps[0])
+
+
+def rtl(code):
+    # Scheduling hint for common RTL localizations. Rendering remains the recipe's job.
+    fields = code.lower().replace('_', '-').split('-')
+    for field in fields[1:]:
+        if len(field)==4 and field.isalpha():
+            return field in {'arab','hebr','thaa','syrc','adlm','nkoo','rohg'}
+    return fields[0] in {'ar','fa','he','iw','ur','ps','sd','ug','yi','dv','ckb','syr'}
+
+
+def language_order(codes, base):
+    return [base]+sorted(set(codes)-{base}, key=lambda c: (rtl(c)!=rtl(base),c))
+
+
+def operations(codes, native, index, count):
+    # Keep a single layout direction until its last frame, then restore before navigation.
+    mixed = rtl(codes[0])!=rtl(codes[-1])
+    if index:
+        yield 'next', codes[0] if mixed else codes[-1]
+    for code in codes:
+        yield 'native' if native else 'language', code
+    if mixed and index+1<count:
+        yield 'restore', codes[0]
+
+
+def record_app(work, app):
+    cfg = load(work / 'plan.json')
+    info = plistlib.loads((app/'Info.plist').read_bytes())
+    require('iPhoneSimulator' in info.get('CFBundleSupportedPlatforms', []), 'Simulator builds only')
+    bundle = info['CFBundleIdentifier']
+    require(bundle == 'org.localeshot.s' + cfg['tag'], 'Unexpected bundle ID')
+    codes = {p.stem for p in app.glob('*.lproj')} | set(info.get('CFBundleLocalizations', []))
+    codes.discard('Base')
+    base = cfg['recipe'].get('base', info.get('CFBundleDevelopmentRegion', 'en'))
+    require(base in codes and len(codes) >= 2 and all(NAME.fullmatch(c) for c in codes),
+            f'Check base language and built localizations: {base}, {codes}')
+    meta = dict(path=str(app),bundle=bundle,languages=language_order(codes,base))
+    save(work/'app.json',meta)
+    print(json.dumps(meta))
+
+
+def sim(udid, command, *args, env=None):
+    return subprocess.check_output(['xcrun','simctl',command,udid,*map(str,args)],
+                                   env=env, text=True, timeout=180).strip()
+
+
+def valid_event(event, launch, serial, lang, scene_index, scenes, identity):
+    for key in ('session','pid','original','native'):
+        require(event[key] == launch[key], f'Process or mode mismatch: {key}')
+    require(event['serial'] == serial and event['lang'] == lang, 'Stale or wrong language response')
+    require(event['visits'] == scenes[:scene_index+1] and event['transitions'] == scene_index,
+            f'Unexpected navigation: {event}')
+    require(event['instance'] and (identity is None or event['instance'] == identity),
+            f'Scene was replaced: {event}')
+
+
+def screenshot(udid, image, display):
+    options = [] if display is None else [f'--display={display}']
+    sim(udid, 'io', 'screenshot', *options, image)
+
+
+def walk(udid, app, plan, out, temp, codes, native, journal, display=None):
+    session = str(uuid.uuid4())
+    env = dict(os.environ, SIMCTL_CHILD_LS_SESSION=session,
+               SIMCTL_CHILD_LS_NATIVE='1' if native else '0',
+               SIMCTL_CHILD_LS_DELAY=str(plan.get('delayMs',900)))
+    base = codes[0]
+    reply = sim(udid,'launch',app['bundle'],'-AppleLanguages',f'({base})','-AppleLocale',base,env=env)
+    launch = dict(pid=int(reply.split(':')[-1]), original=base, native=native, session=session, display=display)
+    journal(dict(launch=launch))
+    serial = 0
+    req, ack = [temp/(session+'.'+s) for s in ('request','reply')]
+    try:
+        for index, scene in enumerate(plan['scenes']):
+            identity = None
+            for op, lang in operations(codes,native,index,len(plan['scenes'])):
+                serial += 1
+                message = dict(op='language' if op=='restore' else op,serial=str(serial),lang=lang)
+                save(req.with_suffix('.tmp'), message)
+                req.with_suffix('.tmp').replace(req)
+                start = time.monotonic()
+                while not ack.is_file():
+                    require(time.monotonic()-start<55, f'No app acknowledgement at {scene} / {lang}')
+                    time.sleep(.09)
+                event = load(ack)
+                ack.unlink()
+                valid_event(event,launch,serial,lang,index,plan['scenes'],identity)
+                identity = event['instance']
+                if op in ('native','language'):
+                    image = out/f'{scene}--{lang}.png'
+                    screenshot(udid, image, display)
+                    require(image.stat().st_size>1000 and image.read_bytes()[:8]==b'\x89PNG\r\n\x1a\n',
+                            'Invalid screenshot')
+                    event.update(file=image.name,sha256=digest(image))
+                journal(dict(op=op, event=event))
+    finally:
+        sim(udid,'terminate',app['bundle'])
+
+
+def capture(work,udid,native,display=None):
+    require(display is None or display >= 0, 'Expected a simulator display number')
+    app = load(work/'app.json')
+    plan = load(work/'plan.json')['recipe']
+    out = work/('native' if native else 'batch')
+    require(re.fullmatch(r'[a-fA-F0-9-]{36}', udid), 'Pass a specific leased simulator UDID')
+    require(app['bundle']=='org.localeshot.s'+load(work/'plan.json')['tag'], 'Wrong experiment ID')
+    require((Path(app['path'])/'Info.plist').is_file(), 'Missing app')
+    out.mkdir(exist_ok=False)
+    def journal(data):
+        with (out/'events.jsonl').open('a') as stream:
+            print(json.dumps(data),file=stream)
+        print(data,flush=True)
+    require(plistlib.loads((Path(app['path'])/'Info.plist').read_bytes())['CFBundleIdentifier']
+            == app['bundle'], 'Build changed since registration')
+    installed=plistlib.loads(subprocess.check_output(
+        ['plutil','-convert','xml1','-o','-','--','-'],input=sim(udid,'listapps').encode()))
+    require(app['bundle'] not in installed, 'Refusing to replace an installed app')
+    sim(udid,'install',app['path'])
+    try:
+        temp = Path(sim(udid,'get_app_container',app['bundle'],'data'))/'tmp'
+        require(temp.is_dir(), 'Missing simulator application temp directory')
+        codes = app['languages']
+        for selected in ([[c] for c in codes] if native else [codes]):
+            walk(udid,app,plan,out,temp,selected,native,journal,display)
+    finally:
+        sim(udid,'uninstall',app['bundle'])
+    audit(work,native)
+
+
+def audit(work,native=False):
+    out=work/('native' if native else 'batch')
+    plan=load(work/'plan.json')['recipe']
+    languages=load(work/'app.json')['languages']
+    stream=iter(json.loads(l) for l in (out/'events.jsonl').read_text().splitlines())
+    def read():
+        row=next(stream,None)
+        require(row is not None,'Incomplete ledger')
+        return row
+    names=set()
+    displays=set()
+    pids=[]
+    for group in ([[c] for c in languages] if native else [languages]):
+        start=read()['launch']
+        require(start['native']==native and start['original']==group[0], 'Unexpected launch')
+        displays.add(start.get('display'))
+        pids.append(start['pid'])
+        serial=0
+        for index,scene in enumerate(plan['scenes']):
+            identity=None
+            for op,lang in operations(group,native,index,len(plan['scenes'])):
+                row=read()
+                serial+=1
+                event=row['event']
+                require(row['op']==op, 'Wrong operation')
+                valid_event(event,start,serial,lang,index,plan['scenes'],identity)
+                identity=event['instance']
+                if op in ('native','language'):
+                    name=f'{scene}--{lang}.png'
+                    require(event['file']==name and digest(out/name)==event['sha256'], f'Bad frame: {name}')
+                    names.add(name)
+    require(next(stream,None) is None and names=={p.name for p in out.glob('*.png')},'Unexpected data')
+    require(len(displays)==1, 'Mixed simulator displays')
+    result=dict(launches=pids,display=displays.pop(),scenes=plan['scenes'],languages=languages,frames=len(names),
+                source=verify_source(work))
+    save(out/'audit.json',result)
+    print(json.dumps(result))
+    return result
+
+
+def pixels(path):
+    with path.open('rb') as f:
+        w,h=struct.unpack('>II',f.read(24)[16:])
+    data=subprocess.check_output(['ffmpeg','-loglevel','error','-threads','1','-i',path,
+                                  '-pix_fmt','rgb24','-f','rawvideo','-'])
+    require(len(data)==w*h*3, 'Unexpected raster dimensions')
+    return w,h,data
+
+
+def compare(work):
+    batch = audit(work)
+    control = audit(work,True)
+    require(batch['display']==control['display'], 'Different simulator displays')
+    results=[]
+    for shot in sorted((work/'batch').glob('*.png')):
+        w,h,a=pixels(shot)
+        x,y,b=pixels(work/'native'/shot.name)
+        require((x,y)==(w,h),'Mismatched display geometry')
+        total,peak,large=0,0,0
+        left,top,right,bottom=w,h,-1,-1
+        for y in range(h//15,h-h//55):
+            lo,hi=y*w*3,(y+1)*w*3
+            if a[lo:hi]==b[lo:hi]:
+                continue
+            for i in range(lo,hi,3):
+                if a[i:i+3]!=b[i:i+3]:
+                    total+=1
+                    d=max(abs(a[i+j]-b[i+j]) for j in range(3))
+                    peak=max(peak,d)
+                    if d>16:
+                        large+=1
+                        x=i//3%w
+                        left,top,right,bottom=min(left,x),min(top,y),max(right,x),max(bottom,y)
+        row=dict(file=shot.name,size=[w,h],changed=total,maxDelta=peak,over16=large,
+                 box=[left,top,right,bottom] if large else None)
+        results.append(row)
+        print(json.dumps(row),flush=True)
+    save(work/'comparison.json',results)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    sub=parser.add_subparsers(dest='action',required=True)
+    sub.add_parser('scan',help='Find app entry points and localization candidates').add_argument('source',type=Path)
+    prep=sub.add_parser('prepare',help='Copy a source tree and apply the external recipe')
+    prep.add_argument('source',type=Path)
+    prep.add_argument('recipe',type=Path)
+    prep.add_argument('work',type=Path)
+    for name,desc in [('build','Debug simulator xcodebuild'),('capture','One launch per batch'),
+                      ('audit','Verify source, trace and PNG hashes'),('compare','Compare with cold controls using ffmpeg'),
+                      ('verify','Check original tree only')]:
+        cmd=sub.add_parser(name,help=desc)
+        cmd.add_argument('work',type=Path)
+        if name=='build':
+            cmd.add_argument('--derived',type=Path,required=True)
+            cmd.add_argument('--jobs',type=int,default=int(os.getenv('SHOTKIT_JOBS','4')))
+        if name in ('capture','audit'):
+            cmd.add_argument('--native',action='store_true',help='Separate per-language control launches')
+        if name=='capture':
+            cmd.add_argument('--udid',required=True)
+            cmd.add_argument('--display', type=int, help='Display number for multi-display simulators')
+    args=parser.parse_args()
+    if args.action=='scan':
+        print(json.dumps(scan(args.source.resolve()),indent=2,ensure_ascii=False))
+        return
+    work=args.work.resolve()
+    if args.action=='prepare':
+        prepare(args.source.resolve(),args.recipe,work)
+        return
+    verify_source(work)
+    try:
+        if args.action=='build':
+            build(work,args.derived.resolve(),args.jobs)
+        elif args.action=='capture':
+            capture(work,args.udid,args.native,args.display)
+        elif args.action=='audit':
+            audit(work,args.native)
+        elif args.action=='compare':
+            compare(work)
+        else:
+            print(json.dumps(verify_source(work)))
+    finally:
+        verify_source(work)
+
+
+if __name__=='__main__':
+    try:
+        main()
+    except (ValueError,KeyError,OSError,subprocess.SubprocessError,plistlib.InvalidFileException) as exc:
+        sys.exit(f'shotkit: {exc}')

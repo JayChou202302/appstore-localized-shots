@@ -1,0 +1,106 @@
+[
+  {
+    "mode": "native",
+    "launches": 2,
+    "transitions": 4,
+    "scenes": [
+      "trackers",
+      "habit",
+      "schedule"
+    ],
+    "languages": [
+      "en",
+      "ru"
+    ],
+    "frames": 6,
+    "source_files": 84,
+    "source_changes": 0,
+    "command_seconds": null,
+    "ledger_seconds": 35.119,
+    "directory_to_last_event_seconds": 42.376,
+    "images": [
+      {
+        "file": "trackers--en.png",
+        "sha256": "7677edd57b217b3e01de25baf1d0087caa87be93981a30150a8e8c0f21da69e1",
+        "since_launch_seconds": 7.361
+      },
+      {
+        "file": "habit--en.png",
+        "sha256": "ef34b5c289306838ef78f519b393a7e86fd5882231313787c693adfb35f95120",
+        "since_launch_seconds": 13.045
+      },
+      {
+        "file": "schedule--en.png",
+        "sha256": "232cd5758ee3181b39520e949f3c7b428f4890e8884a60bb0ec664c9c66737ea",
+        "since_launch_seconds": 18.034
+      },
+      {
+        "file": "trackers--ru.png",
+        "sha256": "26692c598dff17996e67fe1cb12c6669533fa88bcab27387ec1bb0de63bc1d2d",
+        "since_launch_seconds": 23.883
+      },
+      {
+        "file": "habit--ru.png",
+        "sha256": "5a6754dc63e96d871592dbafe1e0080fe78c8345400f876210c9d1237af261dc",
+        "since_launch_seconds": 30.181
+      },
+      {
+        "file": "schedule--ru.png",
+        "sha256": "cfc2840c9742fa68ca15f970a11c76477567eb4d969494a3ea6fe1d90462bb25",
+        "since_launch_seconds": 35.027
+      }
+    ]
+  },
+  {
+    "mode": "batch",
+    "launches": 1,
+    "transitions": 2,
+    "scenes": [
+      "trackers",
+      "habit",
+      "schedule"
+    ],
+    "languages": [
+      "en",
+      "ru"
+    ],
+    "frames": 6,
+    "source_files": 84,
+    "source_changes": 0,
+    "command_seconds": null,
+    "ledger_seconds": 20.985,
+    "directory_to_last_event_seconds": 94.721,
+    "images": [
+      {
+        "file": "trackers--en.png",
+        "sha256": "b242f5231569a34ac576fc8c2809d2ca782248909607a96a71398c851cb2d4f3",
+        "since_launch_seconds": 4.22
+      },
+      {
+        "file": "trackers--ru.png",
+        "sha256": "772c615bd5106c376ce1d7dfd7ed2da769ac42f18cc0b2d4faf082234d39fbc9",
+        "since_launch_seconds": 6.877
+      },
+      {
+        "file": "habit--en.png",
+        "sha256": "f3f624dd15422ee46acb68684b67499fcc364bf4c58eb8b3b5159448c1d474d3",
+        "since_launch_seconds": 11.879
+      },
+      {
+        "file": "habit--ru.png",
+        "sha256": "6200fd8fe628d7547ca038e12840dcf8c7d4b8577da26a38eec63ab5f996c4b7",
+        "since_launch_seconds": 14.345
+      },
+      {
+        "file": "schedule--en.png",
+        "sha256": "0d88379018c34ebb797fb1c882d4241fe0506f70375a5f98f612c4b51e697955",
+        "since_launch_seconds": 18.465
+      },
+      {
+        "file": "schedule--ru.png",
+        "sha256": "d5af6def76b5f216c6a28b0ed17865602880459ccfc323c2b494b0ea18aa5b51",
+        "since_launch_seconds": 20.927
+      }
+    ]
+  }
+]

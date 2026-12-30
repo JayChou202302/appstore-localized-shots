@@ -1,0 +1,260 @@
+[
+  {
+    "mode": "native",
+    "launches": 10,
+    "transitions": 10,
+    "scenes": [
+      "topics",
+      "compose"
+    ],
+    "languages": [
+      "en",
+      "de",
+      "es",
+      "fr",
+      "it",
+      "ja",
+      "pt-BR",
+      "ru",
+      "zh-Hans",
+      "ar"
+    ],
+    "frames": 20,
+    "source_files": 17,
+    "source_changes": 0,
+    "command_seconds": null,
+    "ledger_seconds": 86.7,
+    "directory_to_last_event_seconds": 98.06,
+    "images": [
+      {
+        "file": "topics--en.png",
+        "sha256": "6037d7208f5512af5c42e618ada465f45fadd1da09c49adfa8657c11dd130131",
+        "since_launch_seconds": 4.377
+      },
+      {
+        "file": "compose--en.png",
+        "sha256": "1ac1d2a9910ca79d0f0c85b0ec8eba1bb1713947aa0fe3c114fddacc023ae43f",
+        "since_launch_seconds": 9.012
+      },
+      {
+        "file": "topics--de.png",
+        "sha256": "680f615d79a022629ebbd8b712fdd527e60c2247b6d7a75048a38f41bea12d70",
+        "since_launch_seconds": 14.18
+      },
+      {
+        "file": "compose--de.png",
+        "sha256": "30ab3e48471cec9e663fd0d9604bb462cd5678d00f25236c3e49321fbfb3b9c4",
+        "since_launch_seconds": 17.772
+      },
+      {
+        "file": "topics--es.png",
+        "sha256": "c1d2e3672f4c83aaa08d7e3105d32e3ed990237cea969ce3a8ae1625e4afe8d3",
+        "since_launch_seconds": 23.664
+      },
+      {
+        "file": "compose--es.png",
+        "sha256": "a1782cf3cf84fbf54a9ed16252c350b6339e45527aaff9bb718b02908f058b43",
+        "since_launch_seconds": 27.531
+      },
+      {
+        "file": "topics--fr.png",
+        "sha256": "06bbdbce45c96b3ec9883c45316bec6ef8b8d378d55137a6cb1985a17c98f083",
+        "since_launch_seconds": 34.104
+      },
+      {
+        "file": "compose--fr.png",
+        "sha256": "e8d10fbb9fa9424e6ebe4cce4069c5fe27a01d8e500ee396ef0ca50830affef8",
+        "since_launch_seconds": 37.864
+      },
+      {
+        "file": "topics--it.png",
+        "sha256": "54a9e2adcc51b682a1af3480c0fa352b0e1a93d4dadfabc700e33e594c6cf996",
+        "since_launch_seconds": 42.442
+      },
+      {
+        "file": "compose--it.png",
+        "sha256": "fb1cab3eb23a6a7208863d1ce910562cac89ef0d52cfb7eeeac8ed02be874d5b",
+        "since_launch_seconds": 46.216
+      },
+      {
+        "file": "topics--ja.png",
+        "sha256": "f1eabb4b9aeb3af4771ca0c47b8a83d29285d1498bde82ccae3eb80a2c775bab",
+        "since_launch_seconds": 50.959
+      },
+      {
+        "file": "compose--ja.png",
+        "sha256": "31bae74757442eee148b6131ab4412640463b36601918d3e64a8af70c0478943",
+        "since_launch_seconds": 54.58
+      },
+      {
+        "file": "topics--pt-BR.png",
+        "sha256": "a1ad584a4667c6c44c10bb111490ccc4fd230d7cde849e03daf060b096e5b272",
+        "since_launch_seconds": 58.484
+      },
+      {
+        "file": "compose--pt-BR.png",
+        "sha256": "de12abcef9bca6d9b54b9480e9a5ec73a7e3400575c5d848fddf866522eeb319",
+        "since_launch_seconds": 61.873
+      },
+      {
+        "file": "topics--ru.png",
+        "sha256": "5de6ac87f6bceeb6c9f6d536693346499e61526e7b7f590516ea74436369027a",
+        "since_launch_seconds": 66.313
+      },
+      {
+        "file": "compose--ru.png",
+        "sha256": "3a81809c534f90880dc3a423eca2fea9dba732aeb0a50c26ef43eaaa64472d0f",
+        "since_launch_seconds": 70.127
+      },
+      {
+        "file": "topics--zh-Hans.png",
+        "sha256": "a897da687da1401ee23c389b619998e958af68f55a08556cb82632ee70a06f72",
+        "since_launch_seconds": 74.595
+      },
+      {
+        "file": "compose--zh-Hans.png",
+        "sha256": "c88077744cb8667766a2f999d3b7de413d5f5b3d8c8e68ab4c3b2cd54f9f7c3c",
+        "since_launch_seconds": 78.31
+      },
+      {
+        "file": "topics--ar.png",
+        "sha256": "8a8d8c5c46396fd670b650480d4ded1fe0187ea532e0b8fd66da9e161e60ab8c",
+        "since_launch_seconds": 83.162
+      },
+      {
+        "file": "compose--ar.png",
+        "sha256": "7025fb60463fa6809ada2c70534cf5b553c8a32fb09d3a52bcb3804fa18c1b53",
+        "since_launch_seconds": 86.622
+      }
+    ]
+  },
+  {
+    "mode": "batch",
+    "launches": 1,
+    "transitions": 1,
+    "scenes": [
+      "topics",
+      "compose"
+    ],
+    "languages": [
+      "en",
+      "de",
+      "es",
+      "fr",
+      "it",
+      "ja",
+      "pt-BR",
+      "ru",
+      "zh-Hans",
+      "ar"
+    ],
+    "frames": 20,
+    "source_files": 17,
+    "source_changes": 0,
+    "command_seconds": null,
+    "ledger_seconds": 57.783,
+    "directory_to_last_event_seconds": 63.536,
+    "images": [
+      {
+        "file": "topics--en.png",
+        "sha256": "2f66868149f491caf7bf43bedf580a2111e7b7f3bcf8b45d3ca38eb84e900165",
+        "since_launch_seconds": 3.224
+      },
+      {
+        "file": "topics--de.png",
+        "sha256": "fd2aa29299b6d6e617e723a000a86f20feea491a8869c1f2c230c47751e950e3",
+        "since_launch_seconds": 5.438
+      },
+      {
+        "file": "topics--es.png",
+        "sha256": "34551892c401f94c35aca5f970eac96578c117b9048b731dc5dcf7ebbd4cffa3",
+        "since_launch_seconds": 7.564
+      },
+      {
+        "file": "topics--fr.png",
+        "sha256": "7834e423f70070d04281f25f3c9f6d8ffcda632d46cbf36bd117309bda27fb65",
+        "since_launch_seconds": 11.246
+      },
+      {
+        "file": "topics--it.png",
+        "sha256": "25091e34d2b56d49d20213c5bcbcd98f39081e33e1b6c4eaccd7924cd8ead609",
+        "since_launch_seconds": 13.586
+      },
+      {
+        "file": "topics--ja.png",
+        "sha256": "558e8a0e7b604e92bb3001024476ee464110ef2b80e8fb336a9d9be7e4cc6be9",
+        "since_launch_seconds": 15.928
+      },
+      {
+        "file": "topics--pt-BR.png",
+        "sha256": "0647b7abb00e3219e2375da2d0023c5698d1c3d162ec044be28bb233370e0b44",
+        "since_launch_seconds": 18.384
+      },
+      {
+        "file": "topics--ru.png",
+        "sha256": "43f04f56af962be43a2b301633b3bab61d77301d901d67fb4ec6ae81888a7938",
+        "since_launch_seconds": 21.87
+      },
+      {
+        "file": "topics--zh-Hans.png",
+        "sha256": "be39f21921bffee04dd4bd796e75aea23e369f6df29181a7e66b8484861ab0e5",
+        "since_launch_seconds": 24.06
+      },
+      {
+        "file": "topics--ar.png",
+        "sha256": "5f65e8dfe2c44f64d79bb79814644151a242e75c999516a666928b4ae86dbef1",
+        "since_launch_seconds": 27.328
+      },
+      {
+        "file": "compose--en.png",
+        "sha256": "51fdabbadbecefefa81dde01985e30ae6771fa4221abe8cbf0b18c5b326a5d3a",
+        "since_launch_seconds": 33.264
+      },
+      {
+        "file": "compose--de.png",
+        "sha256": "1045a82ddcde99a74a85d8fcdadbca60317a47c8c72940f4dbb7d0295bd670dd",
+        "since_launch_seconds": 35.315
+      },
+      {
+        "file": "compose--es.png",
+        "sha256": "e87ea89a3d40460c095f14a123b4134d7d45f777cd81f0fc109b4dbb1fbe66ce",
+        "since_launch_seconds": 38.705
+      },
+      {
+        "file": "compose--fr.png",
+        "sha256": "eabf67ced8fa194ca9ff250a8d431068663b6c0df2a88fdc42a700559a8850fa",
+        "since_launch_seconds": 40.792
+      },
+      {
+        "file": "compose--it.png",
+        "sha256": "c8ef0407b1e8dece902d066d730dd09717c030365b41240f00fd42af0dc337b7",
+        "since_launch_seconds": 43.086
+      },
+      {
+        "file": "compose--ja.png",
+        "sha256": "4c4b426a8f237262a06175b421d1291f6535df667d414acc742087204c62bfc7",
+        "since_launch_seconds": 45.418
+      },
+      {
+        "file": "compose--pt-BR.png",
+        "sha256": "57aa2e54d73437dbfcd34faf39ef4271aee86285bbb46583120da5c19c602a79",
+        "since_launch_seconds": 47.984
+      },
+      {
+        "file": "compose--ru.png",
+        "sha256": "b71902282add4fa92f692336f18ff62cc796aea8820c46dc0a485890e3a45df1",
+        "since_launch_seconds": 51.262
+      },
+      {
+        "file": "compose--zh-Hans.png",
+        "sha256": "635539b53c54735dd2b5767a9ddfaf743ae84108f37fdac29733dae4f4f50eb9",
+        "since_launch_seconds": 54.621
+      },
+      {
+        "file": "compose--ar.png",
+        "sha256": "a0d72f3b1320b76b629cb719324affffdab3bd37dbe316dcc7204839a46bfb86",
+        "since_launch_seconds": 57.635
+      }
+    ]
+  }
+]

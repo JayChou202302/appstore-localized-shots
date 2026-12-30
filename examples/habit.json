@@ -1,0 +1,49 @@
+{
+  "project": "HabitTracker.xcodeproj",
+  "scheme": "HabitTracker",
+  "entry": "HabitTracker/App/AppDelegate.swift",
+  "scenes": [
+    "trackers",
+    "habit",
+    "schedule"
+  ],
+  "base": "en",
+  "delayMs": 1400,
+  "edits": [
+    {
+      "file": "HabitTracker/UI/TabBar/TabBarViewController.swift",
+      "find": "        showOnboardingIfNeeded()",
+      "replace": "        // The capture begins after onboarding."
+    },
+    {
+      "file": "HabitTracker/UI/TabBar/TabBarViewController.swift",
+      "find": "        viewControllers = [trackerNavigationController, statisticsNavigationController]",
+      "replace": "        viewControllers = [trackerNavigationController, statisticsNavigationController]\n        LocaleShot.shared.bind { [weak self] in\n            self?.viewControllers?[0].tabBarItem.title = LocaleShot.shared.text(\"Trackers\")\n            self?.viewControllers?[1].tabBarItem.title = LocaleShot.shared.text(\"Statistics\")\n        }"
+    },
+    {
+      "file": "HabitTracker/UI/Tracker/TrackerViewController.swift",
+      "find": "        setupHideKeyboardOnTap()",
+      "replace": "        setupHideKeyboardOnTap()\n        LocaleShot.shared.bind { [weak self] in\n            guard let self else { return }\n            let shot = LocaleShot.shared\n            self.title = shot.text(\"Trackers\")\n            self.label.text = shot.text(\"What do you want to track?\")\n            self.floatingButton.setTitle(shot.text(\"Filters\"), for: .normal)\n            self.searchController.searchBar.placeholder = shot.text(\"Search\", bundle: Bundle(for: UISearchBar.self))\n        }\n        LocaleShot.shared.enter(\"trackers\", id: { [weak self] in\n            self.map { String(describing: ObjectIdentifier($0)) } ?? \"\"\n        }, next: { [weak self] in self?.addNewHabit() })"
+    },
+    {
+      "file": "HabitTracker/UI/AddNewHabit/AddNewHabitViewController.swift",
+      "find": "        cancelButton.addTarget(self, action: #selector(cancelButtonTapped), for: .touchUpInside)",
+      "replace": "        cancelButton.addTarget(self, action: #selector(cancelButtonTapped), for: .touchUpInside)\n        LocaleShot.shared.bind { [weak self] in\n            guard let self else { return }\n            let shot = LocaleShot.shared\n            self.title = shot.text(\"New habit\")\n            self.textField.placeholder = shot.text(\"Type tracker's name\")\n            self.categoryLabel.text = shot.text(\"Category\")\n            self.scheduleLabel.text = shot.text(\"Schedule\")\n            self.cancelButton.setTitle(shot.text(\"Cancel\"), for: .normal)\n            self.createButton.setTitle(shot.text(\"Create\"), for: .normal)\n            for view in self.colorCollectionView.visibleSupplementaryViews(ofKind: UICollectionView.elementKindSectionHeader) {\n                (view as? CollectionViewHeader)?.configure(title: shot.text(\"Color\"))\n            }\n        }\n        LocaleShot.shared.enter(\"habit\", id: { [weak self] in\n            self.map { String(describing: ObjectIdentifier($0)) } ?? \"\"\n        }, next: { [weak self] in self?.scheduleTapped() })"
+    },
+    {
+      "file": "HabitTracker/UI/AddNewHabit/AddNewHabitViewController.swift",
+      "find": "            title = NSLocalizedString(\"Color\", comment: \"\")",
+      "replace": "            title = LocaleShot.shared.native ? NSLocalizedString(\"Color\", comment: \"\") : LocaleShot.shared.text(\"Color\")"
+    },
+    {
+      "file": "HabitTracker/UI/Schedule/ScheduleSelectionViewController.swift",
+      "find": "        setupRows()",
+      "replace": "        setupRows()\n        LocaleShot.shared.bind { [weak self] in\n            self?.title = LocaleShot.shared.text(\"Schedule\")\n            self?.doneButton.setTitle(LocaleShot.shared.text(\"Done\"), for: .normal)\n        }\n        LocaleShot.shared.enter(\"schedule\", id: { [weak self] in\n            self.map { String(describing: ObjectIdentifier($0)) } ?? \"\"\n        })"
+    },
+    {
+      "file": "HabitTracker/UI/Schedule/ScheduleSelectionViewController.swift",
+      "find": "        label.text = title",
+      "replace": "        label.text = title\n        let keys = [\"Monday\", \"Tuesday\", \"Wednesday\", \"Thursday\", \"Friday\", \"Saturday\", \"Sunday\"]\n        LocaleShot.shared.bind { [weak label] in label?.text = LocaleShot.shared.text(keys[index]) }"
+    }
+  ]
+}
