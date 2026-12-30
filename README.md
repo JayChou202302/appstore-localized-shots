@@ -12,15 +12,20 @@ The deliverable is a set of real iOS Simulator PNGs. Keep them separate from mar
 
 Take a notification app with ten languages. With one launch per language, you open the topics list, add a topic and open the composer ten times. Here, you photograph the list in ten languages, add the topic once and photograph the same draft ten times.
 
+![Mean time across the two apps fell from 156.1 to 106.7 seconds](docs/images/compare.svg)
+
+We ran two pairs on each app, reversing the order for the second pair. Times include installation, app launch, capture, uninstall and audit. We averaged each mode per app, then added the two means. Both modes used the same app builds.
+
 | Two sample apps on one iPhone 17 Pro simulator | One run per language | One run per app | Change |
 | --- | ---: | ---: | ---: |
 | App launches / walkthroughs | 12 | 2 | **83% fewer** |
 | Page transitions | 14 | 3 | **79% fewer** |
 | PNGs | 26 | 26 | Same coverage |
-| First launch recorded → last frame logged | 121.8 s | 78.8 s | **35% less time** |
-| Including setup through the last frame | 140.4 s | 158.3 s | **13% more time** |
+| Full capture command | 156.1 s | 106.7 s | **31.7% less time** |
 
-These are observations from one paired run per app. The second timing window includes a long first install on HabitTracker. Both exclude builds, recipe writing and review. The control used this tool's own per-language mode. [See the measurements, caveats and reproduction commands](benchmarks/README.md).
+**The benefit depended on the app.** Notify (10 languages) took 48.0% less time. HabitTracker (2 languages) took 13.5% longer.
+
+This small sample compares two modes of the same runner. It excludes building, first-time adaptation, extra calibration and human review. Host load and installation matter. An earlier trial took 12.7% longer for the batch when setup was included. [See every run, the earlier result and reproduction commands](benchmarks/README.md).
 
 ## Install and give your agent a route
 

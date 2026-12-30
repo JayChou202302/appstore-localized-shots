@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="1160" height="332" viewBox="0 0 1160 332"><title>Same 26 screenshots · Full capture command 156.1 s → 106.7 s</title><rect width="1160" height="332" rx="24" fill="#101b28"/><g font-family="system-ui, -apple-system, Helvetica, Arial, sans-serif">
+<text x="44" y="62" fill="#eff6fb" font-size="33" font-weight="700" text-anchor="start">Same 26 screenshots</text>
+<text x="44" y="100" fill="#c1cfdd" font-size="21" font-weight="500" text-anchor="start">Two apps  ·  Two runs per mode  ·  Includes install and uninstall</text>
+<text x="44" y="181" fill="#eff6fb" font-size="22" font-weight="500" text-anchor="start">Per language</text>
+<text x="44" y="256" fill="#eff6fb" font-size="22" font-weight="500" text-anchor="start">One pass</text>
+<rect x="223" y="154" width="537" height="33" rx="7" fill="#91a5bc"/>
+<rect x="223" y="229" width="367.02" height="33" rx="7" fill="#b8f7a6"/>
+<text x="780" y="180" fill="#eff6fb" font-size="24" font-weight="600" text-anchor="start">156.1 s</text>
+<text x="610" y="255" fill="#b8f7a6" font-size="24" font-weight="600" text-anchor="start">106.7 s</text>
+<path d="M915 146V273" stroke="#39495d" stroke-width="2"/>
+<text x="1030" y="209" fill="#b8f7a6" font-size="45" font-weight="700" text-anchor="middle">−31.7%</text>
+<text x="1030" y="246" fill="#c1cfdd" font-size="20" font-weight="500" text-anchor="middle">elapsed time</text>
+</g></svg>

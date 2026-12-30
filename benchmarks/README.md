@@ -4,6 +4,24 @@
 
 We held the simulator, app build, screen sequence, sample state, frame count and per-frame settle delay constant within each pair. Both modes use the same navigation hooks. The per-language control keeps normal launch-time localization. The batch updates the current screen before it advances. This is an internal mode comparison. It does not measure fastlane or hand-operated UI.
 
+## Full-command crossover
+
+Two runs per mode per app on an iPhone 17 Pro simulator running iOS 26.5. We used the same compiled binaries and recipes as the first validation. Notify ran control → batch → batch → control. HabitTracker ran batch → control → control → batch. The stopwatch surrounded each complete CLI capture process. Each execution installed and removed its own copy. The simulator remained booted.
+
+| App | Per-language runs (s) | Batch runs (s) | Mean per mode | Change |
+| --- | ---: | ---: | ---: | ---: |
+| [Notify](Notify-timed.json) | 111.196 / 118.134 | 59.413 / 59.868 | 114.7 → 59.6 s | -48.0% |
+| [HabitTracker](HabitTracker-timed.json) | 47.642 / 35.250 | 58.116 / 35.994 | 41.4 → 47.1 s | +13.5% |
+| **Sum of means** | | | **156.1 → 106.7 s** | **−31.7%** |
+
+The eight capture commands wrote 104 frames. All audits checked scope, frame count, hashes, process and scene identity, and original files. This timing exercise does not add new app coverage. The gallery and visual review below come from the first validation. The control is the same runner with one cold launch per language. A coding agent still needs to adapt the project. No developer time, build time, design work or calibration overhead is included in this measurement.
+
+Recompute the comparison with Python from the repository root.
+
+```bash
+python3 tools/report.py benchmarks/Notify-timed.json benchmarks/HabitTracker-timed.json
+```
+
 ## First validation run
 
 The two independent projects were selected after the initial tool was built. The same coding agent wrote both recipes and refined the general runner during validation. Each app had one final batch and one set of cold controls. The simulator was an iPhone 17 Pro on iOS 26.5, using Xcode 27.3, Debug builds and 1206 × 2622 PNGs.
@@ -59,6 +77,8 @@ The two left frames show the Arabic topics screen, the two right frames the comp
 The same instrumented app runs both paths. A fixture mistake common to both can therefore escape pixel comparison. Check the original app and its data assumptions before publishing.
 
 ## 中文摘要
+
+交替顺序复测时，每款应用两种方式各跑两遍。两款应用完整命令的平均时间相加，从 156.1 秒降至 106.7 秒（减少 31.7%）。包含安装、启动、截图、卸载和校验，不含首次适配、构建或人工验图。
 
 首轮共拍摄 26 张原图和 26 张冷启动对照图。两个项目的完整流程从 12 遍降到 2 遍。只计首次启动成功至最后一帧，少用 35.3% 的时间。把检查、安装和首次启动也算进去，反而多用 12.7%。第一次安装等待较长，计时仅代表这次实测。上面的脚本会交换两种方式的顺序，重新测量含卸载和校验的完整命令。
 

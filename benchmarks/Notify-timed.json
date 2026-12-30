@@ -1,0 +1,110 @@
+[
+  {
+    "mode": "native",
+    "launches": 10,
+    "transitions": 10,
+    "scenes": [
+      "topics",
+      "compose"
+    ],
+    "languages": [
+      "en",
+      "de",
+      "es",
+      "fr",
+      "it",
+      "ja",
+      "pt-BR",
+      "ru",
+      "zh-Hans",
+      "ar"
+    ],
+    "frames": 20,
+    "source_files": 17,
+    "source_changes": 0,
+    "command_seconds": 111.196,
+    "ledger_seconds": 89.281,
+    "pair": 1
+  },
+  {
+    "mode": "batch",
+    "launches": 1,
+    "transitions": 1,
+    "scenes": [
+      "topics",
+      "compose"
+    ],
+    "languages": [
+      "en",
+      "de",
+      "es",
+      "fr",
+      "it",
+      "ja",
+      "pt-BR",
+      "ru",
+      "zh-Hans",
+      "ar"
+    ],
+    "frames": 20,
+    "source_files": 17,
+    "source_changes": 0,
+    "command_seconds": 59.413,
+    "ledger_seconds": 54.261,
+    "pair": 1
+  },
+  {
+    "mode": "batch",
+    "launches": 1,
+    "transitions": 1,
+    "scenes": [
+      "topics",
+      "compose"
+    ],
+    "languages": [
+      "en",
+      "de",
+      "es",
+      "fr",
+      "it",
+      "ja",
+      "pt-BR",
+      "ru",
+      "zh-Hans",
+      "ar"
+    ],
+    "frames": 20,
+    "source_files": 17,
+    "source_changes": 0,
+    "command_seconds": 59.868,
+    "ledger_seconds": 54.175,
+    "pair": 2
+  },
+  {
+    "mode": "native",
+    "launches": 10,
+    "transitions": 10,
+    "scenes": [
+      "topics",
+      "compose"
+    ],
+    "languages": [
+      "en",
+      "de",
+      "es",
+      "fr",
+      "it",
+      "ja",
+      "pt-BR",
+      "ru",
+      "zh-Hans",
+      "ar"
+    ],
+    "frames": 20,
+    "source_files": 17,
+    "source_changes": 0,
+    "command_seconds": 118.134,
+    "ledger_seconds": 107.217,
+    "pair": 2
+  }
+]
