@@ -10,7 +10,7 @@ Capture localized App Store screenshots from SwiftUI and UIKit apps, including a
 
 The deliverable is a set of real iOS Simulator PNGs. Keep them separate from marketing headlines so a copy change needs **zero simulator launches**.
 
-We re-rendered six Picli and Everflow cards in three languages from saved captures. The three products use in-house templates and capture helpers. The benchmark below measures the public runner on two open-source apps.
+In a separate [inPhotos run](docs/products/README.md), one demo birthday supplied 19 language previews in one app process. We also re-rendered six Picli and Everflow cards from saved captures. The three products use in-house templates and capture helpers. The benchmark below measures the public runner on two open-source apps.
 
 ## How much work disappears?
 

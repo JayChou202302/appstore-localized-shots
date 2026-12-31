@@ -14,6 +14,21 @@ The passcode prompt comes from the app. The orange background, sticker and headl
 
 密码提示框由 App 绘制。橙色背景、贴纸和标题由商店模板添加。这里展示的是已有商店素材。
 
+**Live capture check · Countdown widget**
+We set up one demo birthday and photo, then captured the preview in **19 left-to-right locales in 281 seconds** on one simulator, with the same app process throughout. We reopened the preview from its style picker after each language change because the visible countdown could keep the old language. The timer covers that loop, including waits, accessibility checks and PNG capture. Setup and the separate right-to-left pass are excluded. This used the app’s own language hook. We did not time a cold-start baseline for this screen.
+
+**实拍验证 · 倒数日小组件**
+在同一台模拟器、同一个 App 进程里，设置一次演示生日和照片，**281 秒拍完 19 种从左到右排版的语言**。预览有时会保留旧语言，所以每次换语言都从样式列表重开预览。计时涵盖换语言、重开、等待、检查界面标签和截图。准备工作和单独处理的从右到左布局不计入。这一页用的是 App 内部换语言能力，未计时逐语言冷启动的基线。
+
+| inPhotos · one screen per run / 单页分开计时 | Locales / 语言 | App processes / 进程 | Timed loop / 计时 |
+| --- | ---: | ---: | ---: |
+| Album list / 相簿列表 | 19 | 1 | 135.47 s |
+| Countdown preview / 倒数日预览 | 19 | 1 | 281.04 s |
+
+The album run reselected the Albums tab after each switch. One Spanish frame was retaken after a cover transition (+8.96 s). Arabic was captured in a separate launch for both screens. No speedup is inferred from these single-mode runs.
+
+相簿每次换语言后重新点选相簿标签。西语封面切换时补拍一次，另用 8.96 秒。阿语单独启动后拍了两页。这里没有与逐语言冷启动的对照，只报告本次耗时。
+
 ### Picli · Compression / 照片压缩
 
 ![An English compression screen and three localized Picli creatives](picli.jpg)
