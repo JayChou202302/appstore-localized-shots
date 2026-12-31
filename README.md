@@ -2,11 +2,15 @@
 
 **English** · [简体中文](README.zh-CN.md) · [Download the Skill](https://github.com/JayChou202302/appstore-localized-shots/releases/latest/download/appstore-localized-shots.zip) · [Try a sample app](examples/README.md) · [Benchmarks](benchmarks/README.md)
 
-![The same Notify draft in English, Simplified Chinese and German](docs/images/cover.png)
+![inPhotos, Picli and Everflow iPhone store creatives](docs/products/gallery-en.jpg)
+
+[See the original captures and 9 localized creatives](docs/products/README.md) · [Run the SwiftUI and UIKit examples](examples/README.md)
 
 Capture localized App Store screenshots from SwiftUI and UIKit apps, including apps with no language picker. Give a coding agent a route through the app. It adapts a temporary copy, holds each screen open, captures the languages shipped in the app, then moves forward once.
 
 The deliverable is a set of real iOS Simulator PNGs. Keep them separate from marketing headlines so a copy change needs **zero simulator launches**.
+
+We re-rendered six Picli and Everflow cards in three languages from saved captures. The three products use in-house templates and capture helpers. The benchmark below measures the public runner on two open-source apps.
 
 ## How much work disappears?
 
@@ -49,6 +53,8 @@ Start a new session in your iOS project and give the agent a concrete request.
 Other agents can read [SKILL.md](skills/appstore-localized-shots/SKILL.md) directly. The agent writes a small JSON recipe specific to the current source revision. No SDK, package dependency or production language switch is added to your app.
 
 ## What ran on real projects?
+
+![The same Notify draft in English, Simplified Chinese and German](docs/images/cover.png)
 
 | App | Screen sequence | Languages | Images | Original files changed |
 | --- | --- | ---: | ---: | ---: |

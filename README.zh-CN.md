@@ -2,11 +2,15 @@
 
 [English](README.md) · **简体中文** · [下载 Skill](https://github.com/JayChou202302/appstore-localized-shots/releases/latest/download/appstore-localized-shots.zip) · [运行示例](examples/README.md) · [查看实测数据](benchmarks/README.md)
 
-![同一份 Notify 草稿的英文、简体中文和德文实拍](docs/images/cover-zh.png)
+![inPhotos、Picli、Everflow 的 iPhone 商店成品](docs/products/gallery-zh.jpg)
+
+[对照原图与三款产品的 9 张多语言成品](docs/products/README.md) · [运行 SwiftUI 和 UIKit 示例](examples/README.md)
 
 让 AI 在 SwiftUI 或 UIKit 项目里走一遍指定流程，拍完所有已支持语言的 App Store 截图。即使应用没有语言切换入口，也可以从现有翻译资源开始适配。
 
 Agent 在工程外的临时副本里工作。每到一个页面，先保留同一份数据和页面状态，切换语言逐张拍摄，再进入下一页。交付的是模拟器原图。原图和宣传标题分开保存，**下次改标题，启动模拟器 0 次**。
+
+我们用留存原图重排了 Picli 和 Everflow 的三种语言、6 张成品。上图的三款产品有自己的截图辅助代码和设计模板。下文用两个开源项目实测公开工具的速度和原工程改动数。
 
 ## 省下的时间花在哪里？
 
@@ -48,6 +52,8 @@ test ! -e "$dest" && cp -R skills/appstore-localized-shots "$dest"
 其他 Agent 可以直接阅读 [SKILL.md](skills/appstore-localized-shots/SKILL.md)。首次使用时，Agent 需要读源码，为当前版本编写一份小型 JSON 适配文件。开发者无需接入 SDK，也无需给正式版增加语言切换入口。
 
 ## 在两个开源项目上的结果
+
+![同一份 Notify 草稿的英文、简体中文和德文实拍](docs/images/cover-zh.png)
 
 | 应用 | 核心路径 | 语言 | 原图 | 原工程改动 |
 | --- | --- | ---: | ---: | ---: |
